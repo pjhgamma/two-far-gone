@@ -15,4 +15,8 @@ public class Plugin : BaseUnityPlugin
     public const string Name = "Two Far Gone";
 
     public const string Version = "0.1.0";
+
+    private void OnEnable() => EchoHooks.Apply();
+
+    private void OnDisable() => EchoHooks.Undo();
 }
