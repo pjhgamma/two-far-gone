@@ -14,6 +14,10 @@ internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, I
 
     public string SlugpupState { get; } = slugpupState;
 
+    public AbstractCreature? AbstractPlayer { get; set; }
+
+    public bool IsFriend { get; set; }
+
     private GraphicsModule Graphics => _body!.graphicsModule;
 
     public override void Update(bool eu)

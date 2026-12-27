@@ -21,7 +21,11 @@ internal class Echoes
     {
         if (!_echoes.Any(echo => echo.ID == abstractSlugpup.ID))
         {
-            _echoes.Add(new Echo(abstractSlugpup.ID, abstractSlugpup.state.ToString()));
+            SocialMemory socialMemory = abstractSlugpup.state.socialMemory;
+            IEnumerable<AbstractCreature> friends = abstractSlugpup.world.game.Players.Where(abstractPlayer => socialMemory.GetLike(abstractPlayer.ID) > 0.5f && socialMemory.GetTempLike(abstractPlayer.ID) > 0.5f);
+            AbstractCreature? friend = FindLeastFollowed(friends);
+
+            _echoes.Add(new Echo(abstractSlugpup.ID, abstractSlugpup.state.ToString()) { AbstractPlayer = friend, IsFriend = friend != null });
         }
     }
 
@@ -36,11 +40,28 @@ internal class Echoes
 
     public void Update(RainWorldGame game)
     {
-        if (game.Players.FirstOrDefault()?.realizedCreature is Player player)
+        List<AbstractCreature> alivePlayers = game.AlivePlayers;
+
+        foreach (var echo in _echoes)
         {
-            for (int i = 0; i < _echoes.Count; ++i)
+            if (!alivePlayers.Contains(echo.AbstractPlayer!))
             {
-                _echoes[i].Follow(player, (float)i / _echoes.Count);
+                echo.AbstractPlayer = FindLeastFollowed(alivePlayers) ?? echo.AbstractPlayer;
+            }
+        }
+
+        foreach (var abstractPlayer in game.Players)
+        {
+            if (abstractPlayer.realizedCreature is Player player)
+            {
+                List<Echo> echoes = _echoes.FindAll(echo => echo.AbstractPlayer == abstractPlayer);
+
+                for (int i = 0; i < echoes.Count; ++i)
+                {
+                    float phase = (i + (float)player.playerState.playerNumber / game.Players.Count) / echoes.Count;
+
+                    echoes[i].Follow(player, phase);
+                }
             }
         }
     }
@@ -51,7 +72,10 @@ internal class Echoes
 
         foreach (var echo in _echoes)
         {
-            saveState.unrecognizedSaveStrings.Add(SaveKey + string.Join(SaveSeparator, echo.ID, echo.ID.altSeed, echo.SlugpupState));
+            if (echo.IsFriend)
+            {
+                saveState.unrecognizedSaveStrings.Add(SaveKey + string.Join(SaveSeparator, echo.ID, echo.ID.altSeed, echo.SlugpupState));
+            }
         }
     }
 
@@ -69,11 +93,13 @@ internal class Echoes
                     EntityID id = EntityID.FromString(savedEcho[0]);
 
                     id.setAltSeed(int.Parse(savedEcho[1], CultureInfo.InvariantCulture));
-                    echoes._echoes.Add(new Echo(id, savedEcho[2]));
+                    echoes._echoes.Add(new Echo(id, savedEcho[2]) { IsFriend = true });
                 }
             }
         }
 
         return echoes;
     }
+
+    private AbstractCreature? FindLeastFollowed(IEnumerable<AbstractCreature> players) => players.OrderBy(abstractPlayer => _echoes.Count(echo => echo.AbstractPlayer == abstractPlayer)).FirstOrDefault();
 }
