@@ -1,14 +1,19 @@
+using System.Globalization;
 using System.Runtime.CompilerServices;
 
 namespace TwoFarGone;
 
 internal class Echoes
 {
+    private const string SaveKey = "TWOFARGONEECHO<svB>";
+
+    private const string SaveSeparator = "<cA>";
+
     private static readonly ConditionalWeakTable<RainWorldGame, Echoes> _echoesOf = new();
 
     private readonly List<Echo> _echoes = [];
 
-    public static Echoes Of(RainWorldGame game) => _echoesOf.GetOrCreateValue(game);
+    public static Echoes Of(RainWorldGame game) => _echoesOf.GetValue(game, Load);
 
     public static void Detach(RainWorldGame game) => _echoesOf.Remove(game);
 
@@ -38,5 +43,37 @@ internal class Echoes
                 _echoes[i].Follow(player, (float)i / _echoes.Count);
             }
         }
+    }
+
+    public void Save(SaveState saveState)
+    {
+        saveState.unrecognizedSaveStrings.RemoveAll(line => line.StartsWith(SaveKey, StringComparison.Ordinal));
+
+        foreach (var echo in _echoes)
+        {
+            saveState.unrecognizedSaveStrings.Add(SaveKey + string.Join(SaveSeparator, echo.ID, echo.ID.altSeed, echo.SlugpupState));
+        }
+    }
+
+    private static Echoes Load(RainWorldGame game)
+    {
+        Echoes echoes = new();
+
+        if (game.session is StoryGameSession session)
+        {
+            foreach (var line in session.saveState.unrecognizedSaveStrings)
+            {
+                if (line.StartsWith(SaveKey, StringComparison.Ordinal))
+                {
+                    string[] savedEcho = line.Substring(SaveKey.Length).Split([SaveSeparator], 3, StringSplitOptions.None);
+                    EntityID id = EntityID.FromString(savedEcho[0]);
+
+                    id.setAltSeed(int.Parse(savedEcho[1], CultureInfo.InvariantCulture));
+                    echoes._echoes.Add(new Echo(id, savedEcho[2]));
+                }
+            }
+        }
+
+        return echoes;
     }
 }

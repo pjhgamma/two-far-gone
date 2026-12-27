@@ -12,6 +12,7 @@ internal static class EchoHooks
         On.AbstractCreature.Die += On_AbstractCreature_Die;
         On.BodyPart.PushOutOfTerrain += On_BodyPart_PushOutOfTerrain;
         On.Player.Update += On_Player_Update;
+        On.SaveState.BringUpToDate += On_SaveState_BringUpToDate;
     }
 
     public static void Undo()
@@ -21,6 +22,7 @@ internal static class EchoHooks
         On.AbstractCreature.Die -= On_AbstractCreature_Die;
         On.BodyPart.PushOutOfTerrain -= On_BodyPart_PushOutOfTerrain;
         On.Player.Update -= On_Player_Update;
+        On.SaveState.BringUpToDate -= On_SaveState_BringUpToDate;
     }
 
     private static void On_RainWorldGame_Update(On.RainWorldGame.orig_Update orig, RainWorldGame self)
@@ -66,5 +68,12 @@ internal static class EchoHooks
         {
             Echoes.Of(self.abstractCreature.world.game).Remove(self.abstractCreature.ID);
         }
+    }
+
+    private static void On_SaveState_BringUpToDate(On.SaveState.orig_BringUpToDate orig, SaveState self, RainWorldGame game)
+    {
+        orig(self, game);
+
+        Echoes.Of(game).Save(self);
     }
 }

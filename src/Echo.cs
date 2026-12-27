@@ -12,6 +12,8 @@ internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, I
 
     public EntityID ID { get; } = id;
 
+    public string SlugpupState { get; } = slugpupState;
+
     private GraphicsModule Graphics => _body!.graphicsModule;
 
     public override void Update(bool eu)
@@ -51,7 +53,7 @@ internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, I
         if (room != player.room)
         {
             room?.RemoveObject(this);
-            _body ??= new(player.room, _playerPosition, ID, slugpupState);
+            _body ??= new(player.room, _playerPosition, ID, SlugpupState);
             _body.EnterRoom(player.room, CarouselPoint(player.room.game.clock));
             player.room.AddObject(this);
         }
