@@ -11,6 +11,10 @@ internal class EchoBody : Player
         CollideWithTerrain = false;
         gravity = 0f;
         customPlayerGravity = 0f;
+        airFriction = 0.9f;
+        waterFriction = 0.9f;
+        bodyMode = BodyModeIndex.ZeroG;
+        animation = AnimationIndex.ZeroGSwim;
         glowing = false;
         objectInStomach = null;
     }
@@ -22,7 +26,7 @@ internal class EchoBody : Player
 
     public void Move(Vector2 position)
     {
-        mainBodyChunk.vel = position - mainBodyChunk.pos;
+        mainBodyChunk.vel += Vector2.ClampMagnitude((position - mainBodyChunk.pos) * 0.015f, 3f);
 
         foreach (var chunk in bodyChunks)
         {

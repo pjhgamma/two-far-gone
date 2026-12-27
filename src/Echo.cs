@@ -10,6 +10,8 @@ internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, I
 
     private float _phase;
 
+    private float _spread;
+
     public EntityID ID { get; } = id;
 
     public string SlugpupState { get; } = slugpupState;
@@ -43,12 +45,15 @@ internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, I
 
     public void AddToContainer(RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, FContainer? newContatiner) => Graphics.AddToContainer(sLeaser, rCam, newContatiner);
 
-    public void Follow(Player player, float phase)
+    public void Follow(Player player, float phase, int count)
     {
         _phase = phase;
+        _spread = (count - 1) * 0.1f + 1f;
 
         if (player.room == null)
         {
+            _playerPosition = room?.game.shortcuts.OnScreenPositionOfInShortCutCreature(room, player) ?? _playerPosition;
+
             return;
         }
 
@@ -65,8 +70,10 @@ internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, I
 
     private Vector2 CarouselPoint(int clock)
     {
-        float angle = (clock / 40f * 64.68f / 60f / 4f + _phase) * Mathf.PI * 2f;
+        float revolutions = clock / 40f * 64.68f / 60f / 4f;
+        float angle = (revolutions + _phase) * Mathf.PI * 2f;
+        float size = room?.shelterDoor?.IsClosing == true ? 0.5f : Mathf.Sin(revolutions * Mathf.PI) * 0.2f + 1f;
 
-        return _playerPosition + new Vector2(Mathf.Cos(angle) * 55f, Mathf.Sin(angle) * 34f);
+        return _playerPosition + new Vector2(Mathf.Cos(angle) * 55f, Mathf.Sin(angle) * 34f) * size * _spread;
     }
 }

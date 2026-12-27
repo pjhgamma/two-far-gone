@@ -8,6 +8,15 @@ internal class EchoBodyGraphics(EchoBody echoBody) : PlayerGraphics(echoBody)
     {
         base.Update();
 
+        blink = 5;
+        LookAtPoint(echoBody.bodyChunks[1].pos, 1f);
+
+        foreach (var hand in hands)
+        {
+            hand.reachingForObject = true;
+            hand.absoluteHuntPos = echoBody.bodyChunks[1].pos;
+        }
+
         if (lightSource == null && echoBody.room.Darkness(echoBody.mainBodyChunk.pos) > 0f)
         {
             lightSource = new(echoBody.mainBodyChunk.pos, false, Color.Lerp(new Color(1f, 1f, 1f), echoBody.ShortCutColor(), 0.5f), echoBody)

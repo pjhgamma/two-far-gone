@@ -60,7 +60,7 @@ internal class Echoes
                 {
                     float phase = (i + (float)player.playerState.playerNumber / game.Players.Count) / echoes.Count;
 
-                    echoes[i].Follow(player, phase);
+                    echoes[i].Follow(player, phase, echoes.Count);
                 }
             }
         }
