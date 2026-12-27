@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Runtime.CompilerServices;
+using MoreSlugcats;
 
 namespace TwoFarGone;
 
@@ -90,15 +91,27 @@ internal class Echoes
                 if (line.StartsWith(SaveKey, StringComparison.Ordinal))
                 {
                     string[] savedEcho = line.Substring(SaveKey.Length).Split([SaveSeparator], 3, StringSplitOptions.None);
-                    EntityID id = EntityID.FromString(savedEcho[0]);
 
-                    id.setAltSeed(int.Parse(savedEcho[1], CultureInfo.InvariantCulture));
-                    echoes._echoes.Add(new Echo(id, savedEcho[2]) { IsFriend = true });
+                    echoes.Add(EntityID.FromString(savedEcho[0]), int.Parse(savedEcho[1], CultureInfo.InvariantCulture), savedEcho[2]);
+                }
+            }
+
+            if (session.saveStateNumber == MoreSlugcatsEnums.SlugcatStatsName.Artificer && session.saveState.cycleNumber == 0 && !game.rainWorld.ExpeditionMode && echoes._echoes.Count == 0)
+            {
+                foreach (var seed in new[] { 1000, 1001 })
+                {
+                    echoes.Add(game.GetNewID(), seed, "");
                 }
             }
         }
 
         return echoes;
+    }
+
+    private void Add(EntityID id, int altSeed, string slugpupState)
+    {
+        id.setAltSeed(altSeed);
+        _echoes.Add(new Echo(id, slugpupState) { IsFriend = true });
     }
 
     private AbstractCreature? FindLeastFollowed(IEnumerable<AbstractCreature> players) => players.OrderBy(abstractPlayer => _echoes.Count(echo => echo.AbstractPlayer == abstractPlayer)).FirstOrDefault();

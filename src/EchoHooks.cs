@@ -29,7 +29,7 @@ internal static class EchoHooks
     {
         orig(self);
 
-        if (self.processActive && !self.GamePaused)
+        if (self.processActive && !self.GamePaused && !self.wasAnArtificerDream)
         {
             Echoes.Of(self).Update(self);
         }
@@ -44,7 +44,7 @@ internal static class EchoHooks
 
     private static void On_AbstractCreature_Die(On.AbstractCreature.orig_Die orig, AbstractCreature self)
     {
-        if (self.state.alive && self.creatureTemplate.type == MoreSlugcatsEnums.CreatureTemplateType.SlugNPC)
+        if (self.state.alive && self.creatureTemplate.type == MoreSlugcatsEnums.CreatureTemplateType.SlugNPC && !self.world.game.wasAnArtificerDream)
         {
             Echoes.Of(self.world.game).Add(self);
         }
@@ -64,7 +64,7 @@ internal static class EchoHooks
     {
         orig(self, eu);
 
-        if (self.isNPC && self.State.alive)
+        if (self.isNPC && self.State.alive && !self.abstractCreature.world.game.wasAnArtificerDream)
         {
             Echoes.Of(self.abstractCreature.world.game).Remove(self.abstractCreature.ID);
         }
