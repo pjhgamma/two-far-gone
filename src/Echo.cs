@@ -22,6 +22,13 @@ internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, I
         Graphics.Update();
     }
 
+    public override void Destroy()
+    {
+        base.Destroy();
+
+        _body?.Destroy();
+    }
+
     public void InitiateSprites(RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam) => Graphics.InitiateSprites(sLeaser, rCam);
 
     public void DrawSprites(RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, float timeStacker, Vector2 camPos) => Graphics.DrawSprites(sLeaser, rCam, timeStacker, camPos);
