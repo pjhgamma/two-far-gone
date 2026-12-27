@@ -19,6 +19,18 @@ internal class EchoBody : Player
         objectInStomach = null;
     }
 
+    public float Fade { get; set; }
+
+    public float Alpha
+    {
+        get
+        {
+            bool isAttuned = room.world.worldGhost?.GhostMode(room.abstractRoom, room.world.RoomToWorldPos(mainBodyChunk.pos, room.abstractRoom.index)) > 0f || room.roomSettings.GetEffectAmount(RoomSettings.RoomEffect.Type.VoidSea) > 0f;
+
+            return (isAttuned ? 1f : (Karma + 1f) / 10f) * Fade * (1f - dissolved);
+        }
+    }
+
     public override void InitiateGraphicsModule()
     {
         graphicsModule ??= new EchoBodyGraphics(this);
@@ -45,11 +57,14 @@ internal class EchoBody : Player
         abstractCreature.world = newRoom.world;
         abstractCreature.pos = newRoom.GetWorldCoordinate(position);
         abstractCreature.abstractAI.NewWorld(newRoom.world);
+        Fade = 0f;
+        dissolved = 0f;
 
         foreach (var chunk in bodyChunks)
         {
             chunk.HardSetPosition(position + Vector2.down * chunk.index * bodyChunkConnections[0].distance);
             chunk.vel = Vector2.zero;
+            chunk.restrictInRoomRange = float.MaxValue;
         }
 
         InitiateGraphicsModule();

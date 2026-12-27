@@ -22,24 +22,35 @@ internal class EchoBodyGraphics(EchoBody echoBody) : PlayerGraphics(echoBody)
             lightSource = new(echoBody.mainBodyChunk.pos, false, Color.Lerp(new Color(1f, 1f, 1f), echoBody.ShortCutColor(), 0.5f), echoBody)
             {
                 setRad = 100f,
-                setAlpha = 1f,
                 requireUpKeep = true,
                 noGameplayImpact = true
             };
             echoBody.room.AddObject(lightSource);
         }
+
+        lightSource?.setAlpha = echoBody.Alpha;
+        jollyCoopUnderwaterLightSource?.setAlpha = 0f;
     }
 
     public override void DrawSprites(RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, float timeStacker, Vector2 camPos)
     {
         base.DrawSprites(sLeaser, rCam, timeStacker, camPos);
 
+        float alpha = echoBody.Alpha;
+
+        if (alpha <= 0f)
+        {
+            sLeaser.SetAllSpritesVisibility(false);
+
+            return;
+        }
+
         foreach (var sprite in sLeaser.sprites)
         {
             if (sprite.alpha > 0f)
             {
                 sprite.shader = rCam.game.rainWorld.Shaders["Hologram"];
-                sprite.alpha = 0.93f;
+                sprite.alpha = alpha;
             }
         }
     }

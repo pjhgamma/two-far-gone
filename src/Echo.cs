@@ -1,9 +1,12 @@
 using UnityEngine;
+using VoidSea;
 
 namespace TwoFarGone;
 
 internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, IDrawable
 {
+    private const float DissolveMargin = 4000f;
+
     private EchoBody? _body;
 
     private Vector2 _playerPosition;
@@ -11,6 +14,8 @@ internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, I
     private float _phase;
 
     private float _spread;
+
+    private VoidSeaScene? _voidSea;
 
     public EntityID ID { get; } = id;
 
@@ -20,6 +25,8 @@ internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, I
 
     public bool IsFriend { get; set; }
 
+    public bool IsNew { get; set; }
+
     private GraphicsModule Graphics => _body!.graphicsModule;
 
     public override void Update(bool eu)
@@ -27,6 +34,8 @@ internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, I
         base.Update(eu);
 
         _body!.Move(CarouselPoint(room.game.clock));
+        _body.Fade = Mathf.MoveTowards(_body.Fade, AbstractPlayer!.realizedCreature?.room == room && !AbstractPlayer.state.dead ? 1f : 0f, 0.05f);
+        _body.dissolved = Mathf.Max(_body.dissolved, VoidDepth());
         Graphics.Update();
     }
 
@@ -61,10 +70,18 @@ internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, I
 
         if (room != player.room)
         {
+            bool isSpawning = IsNew && _body == null;
+
             room?.RemoveObject(this);
             _body ??= new(player.room, _playerPosition, ID, SlugpupState);
             _body.EnterRoom(player.room, CarouselPoint(player.room.game.clock));
             player.room.AddObject(this);
+            _voidSea = player.room.updateList.OfType<VoidSeaScene>().FirstOrDefault();
+
+            if (isSpawning)
+            {
+                player.room.AddObject(new EchoDistortion(_body));
+            }
         }
     }
 
@@ -75,5 +92,18 @@ internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, I
         float size = room?.shelterDoor?.IsClosing == true ? 0.5f : Mathf.Sin(revolutions * Mathf.PI) * 0.2f + 1f;
 
         return _playerPosition + new Vector2(Mathf.Cos(angle) * 55f, Mathf.Sin(angle) * 34f) * size * _spread;
+    }
+
+    private float VoidDepth()
+    {
+        if (_voidSea == null)
+        {
+            return 0f;
+        }
+
+        float start = _voidSea.Inverted ? room.PixelHeight : 0f;
+        float end = _voidSea.voidWormsAltitude + (_voidSea.Inverted ? -DissolveMargin : DissolveMargin);
+
+        return Mathf.InverseLerp(start, end, _playerPosition.y);
     }
 }

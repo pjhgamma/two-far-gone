@@ -25,7 +25,7 @@ internal class Echoes
             IEnumerable<AbstractCreature> friends = abstractSlugpup.world.game.Players.Where(abstractPlayer => socialMemory.GetLike(abstractPlayer.ID) > 0.5f && socialMemory.GetTempLike(abstractPlayer.ID) > 0.5f);
             AbstractCreature? friend = FindLeastFollowed(friends);
 
-            _echoes.Add(new Echo(abstractSlugpup.ID, abstractSlugpup.state.ToString()) { AbstractPlayer = friend, IsFriend = friend != null });
+            _echoes.Add(new Echo(abstractSlugpup.ID, abstractSlugpup.state.ToString()) { AbstractPlayer = friend, IsFriend = friend != null, IsNew = true });
         }
     }
 
