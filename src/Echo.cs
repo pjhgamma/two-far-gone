@@ -5,8 +5,6 @@ namespace TwoFarGone;
 
 internal partial class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, IDrawable
 {
-    private const float DissolveMargin = 4000f;
-
     private EchoBody? _body;
 
     private Vector2 _playerPosition;
@@ -35,7 +33,7 @@ internal partial class Echo(EntityID id, string slugpupState) : UpdatableAndDele
 
         _body!.Move(CarouselPoint(room.game.clock));
         _body.Fade = Mathf.MoveTowards(_body.Fade, AbstractPlayer!.realizedCreature?.room == room && !AbstractPlayer.state.dead ? 1f : 0f, 0.05f);
-        _body.dissolved = Mathf.Max(_body.dissolved, VoidDepth());
+        UpdateDissolve();
         UpdateMeow();
         Graphics.Update();
     }
@@ -95,16 +93,20 @@ internal partial class Echo(EntityID id, string slugpupState) : UpdatableAndDele
         return _playerPosition + new Vector2(Mathf.Cos(angle) * 55f, Mathf.Sin(angle) * 34f) * size * _spread;
     }
 
-    private float VoidDepth()
+    private void UpdateDissolve()
     {
-        if (_voidSea == null)
+        if (_voidSea == null || _body!.dissolved >= 1f)
         {
-            return 0f;
+            return;
         }
 
-        float start = _voidSea.Inverted ? room.PixelHeight : 0f;
-        float end = _voidSea.voidWormsAltitude + (_voidSea.Inverted ? -DissolveMargin : DissolveMargin);
+        float depth = _voidSea.Inverted ? _playerPosition.y - room.PixelHeight : -_playerPosition.y;
 
-        return Mathf.InverseLerp(start, end, _playerPosition.y);
+        _body.dissolved = Mathf.Max(_body.dissolved, Mathf.InverseLerp(0f, 6000f, depth));
+
+        if (_body.dissolved >= 1f)
+        {
+            room.AddObject(new EchoDistortion(_body));
+        }
     }
 }
