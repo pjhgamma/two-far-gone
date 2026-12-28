@@ -67,6 +67,17 @@ internal class Echoes
         }
     }
 
+    public void MeowBack(Player player, SoundID playerMeow, float volume)
+    {
+        foreach (var echo in _echoes)
+        {
+            if (echo.AbstractPlayer == player.abstractCreature)
+            {
+                echo.MeowBack(playerMeow, volume);
+            }
+        }
+    }
+
     public void Save(SaveState saveState)
     {
         saveState.unrecognizedSaveStrings.RemoveAll(line => line.StartsWith(SaveKey, StringComparison.Ordinal));

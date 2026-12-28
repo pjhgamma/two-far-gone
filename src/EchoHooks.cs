@@ -13,6 +13,7 @@ internal static class EchoHooks
         On.BodyPart.PushOutOfTerrain += On_BodyPart_PushOutOfTerrain;
         On.Player.Update += On_Player_Update;
         On.SaveState.BringUpToDate += On_SaveState_BringUpToDate;
+        On.Room.PlaySound_SoundID_BodyChunk_bool_float_float += On_Room_PlaySound;
     }
 
     public static void Undo()
@@ -23,6 +24,7 @@ internal static class EchoHooks
         On.BodyPart.PushOutOfTerrain -= On_BodyPart_PushOutOfTerrain;
         On.Player.Update -= On_Player_Update;
         On.SaveState.BringUpToDate -= On_SaveState_BringUpToDate;
+        On.Room.PlaySound_SoundID_BodyChunk_bool_float_float -= On_Room_PlaySound;
     }
 
     private static void On_RainWorldGame_Update(On.RainWorldGame.orig_Update orig, RainWorldGame self)
@@ -75,5 +77,15 @@ internal static class EchoHooks
         orig(self, game);
 
         Echoes.Of(game).Save(self);
+    }
+
+    private static ChunkSoundEmitter On_Room_PlaySound(On.Room.orig_PlaySound_SoundID_BodyChunk_bool_float_float orig, Room self, SoundID soundId, BodyChunk chunk, bool loop, float vol, float pitch)
+    {
+        if (chunk?.owner is Player { isNPC: false } player && soundId.value.StartsWith("SlugcatMeow", StringComparison.Ordinal))
+        {
+            Echoes.Of(self.game).MeowBack(player, soundId, vol);
+        }
+
+        return orig(self, soundId, chunk, loop, vol, pitch);
     }
 }

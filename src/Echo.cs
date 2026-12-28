@@ -3,7 +3,7 @@ using VoidSea;
 
 namespace TwoFarGone;
 
-internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, IDrawable
+internal partial class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, IDrawable
 {
     private const float DissolveMargin = 4000f;
 
@@ -36,6 +36,7 @@ internal class Echo(EntityID id, string slugpupState) : UpdatableAndDeletable, I
         _body!.Move(CarouselPoint(room.game.clock));
         _body.Fade = Mathf.MoveTowards(_body.Fade, AbstractPlayer!.realizedCreature?.room == room && !AbstractPlayer.state.dead ? 1f : 0f, 0.05f);
         _body.dissolved = Mathf.Max(_body.dissolved, VoidDepth());
+        UpdateMeow();
         Graphics.Update();
     }
 

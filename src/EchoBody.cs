@@ -31,6 +31,8 @@ internal class EchoBody : Player
         }
     }
 
+    public bool IsMeowing { get; set; }
+
     public override void InitiateGraphicsModule()
     {
         graphicsModule ??= new EchoBodyGraphics(this);

@@ -9,7 +9,7 @@ internal class EchoBodyGraphics(EchoBody echoBody) : PlayerGraphics(echoBody)
         base.Update();
 
         blink = 5;
-        LookAtPoint(echoBody.bodyChunks[1].pos, 1f);
+        LookAtPoint(echoBody.IsMeowing ? new Vector2(0f, 100000f) : echoBody.bodyChunks[1].pos, 1f);
 
         foreach (var hand in hands)
         {
