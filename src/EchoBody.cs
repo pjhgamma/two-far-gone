@@ -19,6 +19,8 @@ internal class EchoBody : Player
         objectInStomach = null;
     }
 
+    public Color LightColor => Color.Lerp(new Color(1f, 1f, 1f), ShortCutColor(), 0.5f);
+
     public float Fade { get; set; }
 
     public float Alpha

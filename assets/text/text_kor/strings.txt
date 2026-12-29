@@ -1,2 +1,192 @@
 0pjhgamma.twofargone-name|머나먼 둘
 pjhgamma.twofargone-description|깨어나기엔 너무 멀리 갔고, 피안으로 건너가기엔 당신을 너무 좋아하는 메아리들.
+
+Playing with you was the best!|너랑 노는 게 제일 좋았어!
+Thank you for all the fun!|매일매일 신났어, 고마워!
+Don't be sad! I had so much fun!|슬퍼하지 마! 진짜 재밌었어!
+We made it together.|끝까지 같이 왔네.
+Thank you for staying with me.|곁에 있어 줘서 고마워.
+It doesn't hurt. I promise.|하나도 안 아파. 진짜야.
+I'd pick you again, every time.|다시 골라도 너야.
+Thank you. For real.|고마웠어, 진짜로.
+Don't go blaming yourself, okay?|네 탓이라고 하지 마, 알았어?
+I'm so happy I met you.|널 만나서 행복했어.
+Thank you for taking care of me.|돌봐 줘서 고마워.
+It's okay to miss me.|보고 싶어 해도 괜찮아.
+Aren't you glad you met me?|나 만나서 좋았지?
+I'll say thanks, just this once.|특별히 고맙다고 해 줄게.
+You're the best! After me, of course.|네가 최고야! 물론 나 다음으로.
+I was never lonely with you...|너랑 있어서 안 외로웠어...
+Thank you for not leaving me behind...|안 두고 와 줘서 고마워...
+It's warm... I'm okay...|따뜻해... 나 괜찮아...
+
+I didn't leave!|나 안 갔어!
+Let's keep playing!|계속 같이 놀자!
+It's not over yet!|아직 안 끝났어!
+Still here.|아직 여기 있어.
+It doesn't hurt anymore.|이제 안 아파.
+I'll protect you.|내가 지켜 줄게.
+Who said I'm leaving?|누가 간대?
+Why are you crying, dummy?|뭘 울고 그래.
+You're not getting rid of me.|안 떨어질 거거든.
+Don't cry.|울지 마.
+It's not your fault.|네 탓 아니야.
+You're not hurt, are you?|넌 안 다쳤어?
+Where would I go?|내가 어딜 가겠어?
+You'd be bored without me.|나 없으면 심심하잖아.
+You think that could stop me?|겨우 이걸로 끝나겠어?
+I'm still around...|나 아직 있네...
+I can see you with my eyes closed...|눈 감아도 보여...
+I'm glad I'm not alone...|혼자가 아니라서 좋아...
+
+You startled me!|깜짝 놀랐잖아!
+Nothing can hit me now!|이제 하나도 안 맞아!
+We can still play!|아직 같이 놀 수 있어!
+That was nothing.|이 정도는 괜찮아.
+I already forgot about it.|난 벌써 잊었어.
+I'm still on your side.|아직 네 편이야.
+That's old news.|지난 일이야.
+That barely hurt, dummy.|별로 안 아팠거든, 바보야.
+I'm not mad at you.|너한텐 화 안 내.
+I don't hate you.|안 미워해.
+Don't be sorry.|미안해하지 마.
+Be nice to yourself, too.|너 자신한테도 잘해 줘.
+I forgive you. I'm great like that.|이 몸께서 용서해 주지.
+I won't sulk over this.|이 정도로 안 삐져.
+I accept apologies in snacks.|사과는 간식으로 받을게.
+I'm okay, so don't cry...|나 괜찮으니까 울지 마...
+I still like you...|그래도 네가 좋아...
+Hold me tight...|꼭 안아 줘...
+
+I'm right here!|나 여기 있어!
+Look at me, not that!|그거 말고 나 봐!
+Hehe, that tickles!|히히, 간지러워!
+I'm okay.|난 괜찮아.
+You can put me down.|내려놔도 돼.
+I left all the hurt behind.|상처는 거기 두고 왔어.
+Don't make that face.|그런 얼굴 하지 마.
+I'm totally fine.|난 멀쩡하거든.
+Quit staring at it.|그만 좀 들여다봐.
+Thanks for holding me.|안아 줘서 고마워.
+Am I too heavy?|무겁지 않아?
+You're warm, even from here.|여기까지 따뜻해.
+Carry me gently.|살살 들어.
+I'm cute even asleep, right?|자는 얼굴도 귀엽지?
+Put me somewhere nice, okay?|좋은 데 내려 줘, 알았지?
+I look so comfy...|나, 편해 보여...
+It's nice being held like this...|이렇게 안기니까 좋아...
+Let's rest a little...|조금만 쉬었다 가자...
+
+Whoa, so big!|우와, 엄청 크다!
+Hi, hi!|안녕, 안녕!
+It's floating too!|쟤도 떠 있어!
+Like me.|나랑 같아.
+Let's get closer.|가까이 가 보자.
+I'm not lonely.|난 안 외로워.
+I'm not scared at all.|하나도 안 무섭거든.
+Get behind me.|내 뒤에 서.
+We won't end up alone like that.|우린 저렇게 혼자 안 남아.
+I think it's all alone.|쟤는 혼자인가 봐.
+Let's keep it company.|잠깐 같이 있어 주자.
+I'm glad I have you.|난 너랑 있어서 다행이야.
+I'm cuter.|내가 더 귀여워.
+And I have a friend.|난 친구도 있어.
+Big deal.|크기만 하네, 뭐.
+I-It's too big...|크, 크다...
+I'll stay behind you...|네 뒤에 있을래...
+Can I hold your tail...?|꼬리 잡아도 돼...?
+
+Wiggle!|버둥거려!
+Tickle it!|간지럼 태워!
+Get out of there!|얼른 도망쳐!
+Fight!|싸워!
+Don't give up!|포기하지 마!
+Don't be scared!|겁먹지 마!
+You'll pay for this!|가만 안 둬!
+Stab it!|찔러 버려!
+Let my friend go!|내 친구 놔!
+Don't get hurt!|다치면 안 돼!
+Don't hurt them!|아프게 하지 마!
+Please be okay!|제발 무사해 줘!
+Put them down right now!|당장 내려놔!
+Do you know who I am?|내가 누군지 알아?
+Now you've made me mad!|이 몸이 화났다!
+No, no, no!|안 돼!
+Please let go!|제발 놔줘!
+Don't take them away!|데려가지 마!
+
+Swim!|헤엄쳐!
+Paddle, paddle! Splash!|어푸어푸! 첨벙!
+Kick harder!|힘껏 저어!
+Stay calm.|침착해.
+Look up!|위를 봐!
+You can do it!|할 수 있어!
+Snap out of it!|정신 안 차려?
+Don't dawdle!|꾸물대지 마!
+Don't you dare lose to water!|물 따위에 지지 마!
+You need to breathe!|숨 쉬어야 해!
+Just a little more!|힘내, 조금만!
+I'm rooting for you!|내가 응원할게!
+Hurry!|서둘러!
+You're stronger than water!|물보다 네가 세!
+My friend never loses!|내 친구는 안 져!
+Air... air...|숨... 숨...
+Up, up...|위로, 위로...
+Don't sink...|가라앉지 마...
+
+I'm not sleepy! Yaaawn...|안 졸려! 하암...
+Today was so much fun!|오늘 진짜 재밌었어!
+Let's play again in our dreams!|꿈에서 또 놀자!
+Sleep well.|잘 자.
+I'll keep watch.|내가 지키고 있을게.
+The rain doesn't scare me.|비 와도 안 무서워.
+Just go to sleep already.|얼른 자기나 해.
+Wake me and I'll be mad.|깨우면 화낸다.
+The rain can't get in.|비는 못 들어와.
+Dream with me.|같이 꿈꾸자.
+Get some rest.|푹 쉬어.
+You did great today.|오늘도 잘 해냈어.
+This is my spot.|여긴 내 자리.
+I'll sleep if you pat me.|토닥여 주면 잘게.
+Bet you'll dream about me.|꿈에도 이 몸이 나올걸?
+Stay close...|옆에 있어...
+It's warm sleeping next to you...|붙어 자면 따뜻해...
+Today wasn't scary...|오늘은 안 무서웠어...
+
+Let's go!|가자!
+It's morning!|아침이다!
+What are we playing today?|오늘은 뭐 하고 놀아?
+Ready.|준비됐어.
+I was waiting for you.|기다리고 있었어.
+Let's go farther today.|오늘은 더 멀리 가자.
+Morning already?|벌써 아침이야?
+I'm coming, like it or not.|말려도 따라간다.
+Don't get hurt today.|오늘은 다치지 마.
+Did you sleep well?|잘 잤어?
+Any good dreams?|좋은 꿈 꿨어?
+I'm happy to see you again.|또 만나서 좋아.
+You dreamed of me, right?|내 꿈 꿨지?
+Wake up, sleepyhead!|일어나, 잠꾸러기!
+I'll lead the way today.|오늘은 내가 앞장설래.
+I woke up, and you're still here...|일어나도 네가 있네...
+Can't we sleep a little more...?|조금만 더 자면 안 돼...?
+We're together today too, right?|오늘도 같이 있는 거지?
+
+Over here, over here!|여기, 여기!
+Meow, meow!|야옹, 야옹!
+Meowing contest!|야옹 시합이다!
+Here.|여기.
+I'm right behind you.|잘 따라가고 있어.
+Don't worry.|걱정 마.
+I'm listening, okay?|듣고 있거든.
+I'm not going anywhere.|어디 안 간다니까.
+You called, so I came.|부르니까 왔잖아.
+I hear you.|들려.
+I missed you too.|나도 보고 싶었어.
+Call for me anytime.|언제든 불러.
+You called?|불렀어?
+You like me that much?|내가 그렇게 좋아?
+Your favorite is here!|이 몸 등장!
+Yes, I'm here...|응, 여기...
+You were calling me, right...?|나 부른 거 맞지...?
+I'm happy you called...|불러 줘서 좋아...

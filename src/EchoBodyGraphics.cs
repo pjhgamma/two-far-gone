@@ -19,7 +19,7 @@ internal class EchoBodyGraphics(EchoBody echoBody) : PlayerGraphics(echoBody)
 
         if (lightSource == null && echoBody.room.Darkness(echoBody.mainBodyChunk.pos) > 0f)
         {
-            lightSource = new(echoBody.mainBodyChunk.pos, false, Color.Lerp(new Color(1f, 1f, 1f), echoBody.ShortCutColor(), 0.5f), echoBody)
+            lightSource = new(echoBody.mainBodyChunk.pos, false, echoBody.LightColor, echoBody)
             {
                 setRad = 100f,
                 requireUpKeep = true,

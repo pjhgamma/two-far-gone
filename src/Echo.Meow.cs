@@ -1,5 +1,3 @@
-using Random = UnityEngine.Random;
-
 namespace TwoFarGone;
 
 internal partial class Echo
@@ -19,7 +17,7 @@ internal partial class Echo
         _meow = new SoundID(isShort ? "SlugcatMeowPupShort" : "SlugcatMeowPup");
         _meowVolume = volume;
         _meowDuration = isShort ? 6 : 10;
-        _meowCounter = _meowDuration + Random.Range(20, 60);
+        _meowCounter = _meowDuration + ReactionDelay();
     }
 
     private void UpdateMeow()

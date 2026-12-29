@@ -1,5 +1,6 @@
 using UnityEngine;
 using VoidSea;
+using Random = UnityEngine.Random;
 
 namespace TwoFarGone;
 
@@ -25,6 +26,8 @@ internal partial class Echo(EntityID id, string slugpupState) : UpdatableAndDele
 
     public bool IsNew { get; set; }
 
+    public bool IsKilledByPlayer { get; set; }
+
     private GraphicsModule Graphics => _body!.graphicsModule;
 
     public override void Update(bool eu)
@@ -33,8 +36,10 @@ internal partial class Echo(EntityID id, string slugpupState) : UpdatableAndDele
 
         _body!.Move(CarouselPoint(room.game.clock));
         _body.Fade = Mathf.MoveTowards(_body.Fade, AbstractPlayer!.realizedCreature?.room == room && !AbstractPlayer.state.dead ? 1f : 0f, 0.05f);
+        IsNew &= _body.Fade < 1f;
         UpdateDissolve();
         UpdateMeow();
+        UpdateChat();
         Graphics.Update();
     }
 
@@ -109,4 +114,6 @@ internal partial class Echo(EntityID id, string slugpupState) : UpdatableAndDele
             room.AddObject(new EchoDistortion(_body));
         }
     }
+
+    private static int ReactionDelay() => Random.Range(20, 60);
 }

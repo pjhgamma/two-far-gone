@@ -25,8 +25,9 @@ internal class Echoes
             SocialMemory socialMemory = abstractSlugpup.state.socialMemory;
             IEnumerable<AbstractCreature> friends = abstractSlugpup.world.game.Players.Where(abstractPlayer => socialMemory.GetLike(abstractPlayer.ID) > 0.5f && socialMemory.GetTempLike(abstractPlayer.ID) > 0.5f);
             AbstractCreature? friend = FindLeastFollowed(friends);
+            bool isKilledByPlayer = abstractSlugpup.realizedCreature?.killTag?.creatureTemplate.type == CreatureTemplate.Type.Slugcat;
 
-            _echoes.Add(new Echo(abstractSlugpup.ID, abstractSlugpup.state.ToString()) { AbstractPlayer = friend, IsFriend = friend != null, IsNew = true });
+            _echoes.Add(new Echo(abstractSlugpup.ID, abstractSlugpup.state.ToString()) { AbstractPlayer = friend, IsFriend = friend != null, IsNew = true, IsKilledByPlayer = isKilledByPlayer });
         }
     }
 
