@@ -38,8 +38,13 @@ internal partial class Echo(EntityID id, string slugpupState) : UpdatableAndDele
         _body.Fade = Mathf.MoveTowards(_body.Fade, AbstractPlayer!.realizedCreature?.room == room && !AbstractPlayer.state.dead ? 1f : 0f, 0.05f);
         IsNew &= _body.Fade < 1f;
         UpdateDissolve();
-        UpdateMeow();
-        UpdateChat();
+
+        if (_body.dissolved < 1f)
+        {
+            UpdateMeow();
+            UpdateChat();
+        }
+
         Graphics.Update();
     }
 
