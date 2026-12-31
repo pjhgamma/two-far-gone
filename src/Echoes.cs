@@ -18,25 +18,32 @@ internal class Echoes
 
     public static void Detach(RainWorldGame game) => _echoesOf.Remove(game);
 
-    public void Add(AbstractCreature abstractSlugpup)
+    public static IEnumerable<AbstractCreature> FriendsOf(AbstractCreature abstractSlugpup)
+    {
+        SocialMemory socialMemory = abstractSlugpup.state.socialMemory;
+
+        return abstractSlugpup.world.game.Players.Where(abstractPlayer => socialMemory.GetLike(abstractPlayer.ID) > 0.5f && socialMemory.GetTempLike(abstractPlayer.ID) > 0.5f);
+    }
+
+    public void Add(AbstractCreature abstractSlugpup, bool isFriend = false)
     {
         if (!_echoes.Any(echo => echo.ID == abstractSlugpup.ID))
         {
-            SocialMemory socialMemory = abstractSlugpup.state.socialMemory;
-            IEnumerable<AbstractCreature> friends = abstractSlugpup.world.game.Players.Where(abstractPlayer => socialMemory.GetLike(abstractPlayer.ID) > 0.5f && socialMemory.GetTempLike(abstractPlayer.ID) > 0.5f);
-            AbstractCreature? friend = FindLeastFollowed(friends);
+            AbstractCreature? friend = FindLeastFollowed(FriendsOf(abstractSlugpup));
             bool isKilledByPlayer = abstractSlugpup.realizedCreature?.killTag?.creatureTemplate.type == CreatureTemplate.Type.Slugcat;
 
-            _echoes.Add(new Echo(abstractSlugpup.ID, abstractSlugpup.state.ToString()) { AbstractPlayer = friend, IsFriend = friend != null, IsNew = true, IsKilledByPlayer = isKilledByPlayer });
+            _echoes.Add(new Echo(abstractSlugpup.ID, abstractSlugpup.state.ToString()) { AbstractPlayer = friend, IsFriend = isFriend || friend != null, IsNew = true, IsKilledByPlayer = isKilledByPlayer });
+            EchoSync.Send(abstractSlugpup, false);
         }
     }
 
-    public void Remove(EntityID id)
+    public void Remove(AbstractCreature abstractSlugpup)
     {
-        if (_echoes.Find(echo => echo.ID == id) is { } echo)
+        if (_echoes.Find(echo => echo.ID == abstractSlugpup.ID) is { } echo)
         {
             echo.Destroy();
             _echoes.Remove(echo);
+            EchoSync.Send(abstractSlugpup, true);
         }
     }
 

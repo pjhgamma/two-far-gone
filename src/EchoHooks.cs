@@ -66,9 +66,9 @@ internal static class EchoHooks
     {
         orig(self, eu);
 
-        if (self.isNPC && self.State.alive && !self.abstractCreature.world.game.wasAnArtificerDream)
+        if (self.isNPC && self.State.alive && !self.abstractCreature.world.game.wasAnArtificerDream && EchoSync.IsLocal(self.abstractCreature))
         {
-            Echoes.Of(self.abstractCreature.world.game).Remove(self.abstractCreature.ID);
+            Echoes.Of(self.abstractCreature.world.game).Remove(self.abstractCreature);
         }
     }
 
