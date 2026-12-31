@@ -26,8 +26,8 @@ internal partial class Echo
     private (Dictionary<string, string[]>? Lines, float Shake, int Priority) SharedTopic => this switch
     {
         { room.world.worldGhost: { } ghost } when ghost.ghostRoom == room.abstractRoom => (_ghostLines, 0f, 4),
-        { AbstractPlayer.realizedCreature: Player { dangerGrasp: not null } } => (_grabbedLines, 2f, 3),
-        { AbstractPlayer.realizedCreature: Player { airInLungs: < 0.2f } } => (_drownLines, 2f, 3),
+        { AbstractPlayer.realizedCreature: Player { dangerGrasp: not null } } => (_grabbedLines, 1f, 3),
+        { AbstractPlayer.realizedCreature: Player { airInLungs: < 0.2f } } => (_drownLines, 1f, 3),
         { room.shelterDoor.IsClosing: true } => (_sleepLines, 0.5f, 2),
         { room.shelterDoor.IsOpening: true } => (_wakeLines, 0.5f, 2),
         { _body.IsMeowing: true } => (_meowLines, 0.5f, 1),
